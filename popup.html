@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AICTE Bot</h1>
+      <div class="status-badge" id="status-badge">Idle</div>
+    </header>
+    
+    <main>
+      <p class="description">Select a mode and click Start. The bot will automate the workflow at human speed.</p>
+      
+      <div class="mode-selector">
+        <label>
+          <input type="radio" name="bot-mode" value="shortlist">
+          <span>Shortlist Profiles</span>
+        </label>
+        <label>
+          <input type="radio" name="bot-mode" value="reject" checked>
+          <span>Reject Profiles</span>
+        </label>
+        <label>
+          <input type="radio" name="bot-mode" value="interview">
+          <span>Call for Interview</span>
+        </label>
+      </div>
+
+      <div class="controls">
+        <button id="start-btn" class="btn btn-primary">Start Bot</button>
+        <button id="stop-btn" class="btn btn-secondary" disabled>Stop Bot</button>
+        <button id="reset-btn" class="btn btn-outline">Reset Interview Time</button>
+        <button id="settings-btn" class="btn btn-outline">⚙️ Settings</button>
+      </div>
+    </main>
+    
+    <footer>
+      <p>Ensure you are on the "Shortlisted Applicants" page.</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

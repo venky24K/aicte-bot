@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "AICTE Reject Bot",
+  "version": "1.0",
+  "description": "Automates profile rejection and interview scheduling on AICTE portal.",
+  "permissions": ["storage", "activeTab"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://internship.aicte-india.org/module_corporate/shortlisted_student.php*",
+        "https://internship.aicte-india.org/module_corporate/interview_management.php*",
+        "https://internship.aicte-india.org/module_corporate/called_for_interview.php*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://internship.aicte-india.org/module_corporate/shortlisted_student.php*",
+        "https://internship.aicte-india.org/module_corporate/interview_management.php*",
+        "https://internship.aicte-india.org/module_corporate/called_for_interview.php*"
+      ],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

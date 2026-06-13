@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AICTE Bot Settings</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { width: 100%; max-width: 500px; margin: 0 auto; padding: 2rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.875rem; }
+    input[type="date"], input[type="time"], input[type="text"], textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    #status { margin-top: 1rem; font-size: 0.875rem; color: var(--success); display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AICTE Bot Settings</h1>
+    </header>
+    
+    <main>
+      <div class="description">Configure the details used when calling candidates for an interview.</div>
+      
+      <form id="settings-form">
+        <div class="form-group">
+          <label for="date">Interview Date</label>
+          <input type="date" id="date" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="time">Starting Time</label>
+          <input type="time" id="time" required>
+          <small class="description" style="margin-top:0.25rem; display:block;">(Each interview will increment by 3 minutes from this time)</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="docs">Documents Required</label>
+          <input type="text" id="docs" placeholder="e.g. Resume, ID Proof" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="contact">Contact Person Info</label>
+          <textarea id="contact" placeholder="Name, Phone Number, Email..." required></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save Settings</button>
+        <div id="status">Settings saved successfully!</div>
+      </form>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
